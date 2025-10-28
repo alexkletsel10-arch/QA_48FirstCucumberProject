@@ -1,0 +1,37 @@
+package com.ilcarro.stepDefinitions;
+
+import com.ilcarro.pages.HomePage;
+import com.ilcarro.pages.LoginPage;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
+
+import static com.ilcarro.pages.BasePage.driver;
+
+public class LoginSteps {
+
+    @And("User clicks on Login link")
+    public void click_on_login_link() {
+        new HomePage(driver).clickOnLoginLink();
+
+
+    }
+
+    @And("User enters valid data")
+    public void enter_valid_data() {
+        new LoginPage(driver).enterData("alfi1@gmail.com","Salomon12$");
+    }
+
+
+    @And("User clicks on Yalla button")
+    public void clicks_on_Yalla_button() {
+        new LoginPage(driver).clickYallaButton();
+
+    }
+
+    @Then("User verifies Success message is displayed")
+    public void verify_Success_message() {
+        new LoginPage(driver).successTextPresent("You are logged in success");
+
+
+    }
+}
